@@ -1,8 +1,14 @@
-# This entrypoint file to be used in development. Start by reading README.md
-import mean_var_std
-from unittest import main
+from mean_var_std import calculate
+import pprint 
 
-print(mean_var_std.calculate([0,1,2,3,4,5,6,7,8]))
+try:
+    resultat_ok = calculate([0,1,2,3,4,5,6,7,8])
+    print("Results of the test done sucessfully  :")
+    pprint.pprint(resultat_ok)
+except ValueError as e:
+    print(f"Error : {e}")
 
-# Run unit tests automatically
-main(module='test_module', exit=False)
+try:
+    calculate([1, 2, 3])
+except ValueError as e:
+    print(f"\nError test done : {e}")
